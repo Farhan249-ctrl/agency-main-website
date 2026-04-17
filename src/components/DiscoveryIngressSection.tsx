@@ -1,127 +1,174 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import CursorGlow from './CursorGlow';
-import GravityGrid from './GravityGrid';
+import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import SovereignCore from './SovereignCore';
 import { useModal } from '../App';
 
 const DiscoveryIngressSection = () => {
   const { openModal } = useModal();
-  const [isLoading, setIsLoading] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({
+        x: e.clientX,
+        y: e.clientY
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
 
   return (
-    <section className="relative bg-[#050505] pt-40 pb-32 overflow-hidden" id="discovery">
-      {/* Interactive Background Elements */}
-      <CursorGlow />
-      <GravityGrid />
-      
-      {/* System Loading Overlay */}
-      <AnimatePresence>
-        {isLoading && (
+    <>
+      <style>{`
+        .sovereign-hero {
+          min-height: 90vh;
+          background: #000000;
+          position: relative;
+        }
+        .sovereign-glow {
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          background: radial-gradient(circle, rgba(0, 255, 150, 0.15) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .sovereign-text-glow {
+          text-shadow: 0 0 30px rgba(0, 255, 150, 0.5);
+        }
+        .sovereign-grid {
+          position: absolute;
+          inset: 0;
+          background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+          background-size: 50px 50px;
+          mask-image: radial-gradient(circle at center, black 0%, transparent 80%);
+          -webkit-mask-image: radial-gradient(circle at center, black 0%, transparent 80%);
+          pointer-events: none;
+        }
+        @media (max-width: 1023px) {
+          .sovereign-hero {
+            min-height: auto;
+            padding: 60px 20px;
+          }
+        }
+      `}</style>
+
+      <section className="relative sovereign-hero min-h-[85vh] flex items-center justify-center overflow-hidden pt-8">
+        {/* Grid Pattern Background */}
+        <div className="sovereign-grid" />
+
+        {/* Radial Gradient Background */}
+        <div
+          className="sovereign-glow"
+          style={{
+            right: '10%',
+            top: '50%',
+            transform: 'translateY(-50%)'
+          }}
+        />
+
+        {/* Grid Container */}
+        <div className="max-w-7xl mx-auto px-5 md:px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+
+          {/* Left Column - Glassmorphism Card */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-[#050505] z-50 flex items-center justify-center"
+            className="flex flex-col gap-6 lg:gap-8 p-10 lg:py-12 lg:px-10 rounded-2xl"
+            style={{
+              background: 'rgba(17, 17, 17, 0.8)',
+              backdropFilter: 'blur(20px)',
+              borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+              borderLeft: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRight: '1px solid rgba(255, 255, 255, 0.05)',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8)'
+            }}
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
           >
-            <div className="text-center">
-              <div className="text-emerald-400 font-mono text-sm mb-4" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-                SYSTEM_LOADING
-              </div>
-              <motion.div
-                className="w-48 h-1 bg-emerald-500/20 rounded-full mx-auto overflow-hidden"
-              >
-                <motion.div
-                  className="h-full bg-emerald-500"
-                  initial={{ width: 0 }}
-                  animate={{ width: '100%' }}
-                  transition={{ duration: 2 }}
-                />
-              </motion.div>
-            </div>
+            {/* H1 Headline */}
+            <motion.h1
+              className="font-black text-white leading-[1.15] tracking-tighter"
+              style={{ 
+                fontFamily: 'Geist Sans, sans-serif',
+                fontSize: 'clamp(2rem, 5vw, 3.75rem)'
+              }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              Deploy Agentic{' '}
+              <span className="text-[#00FF96] sovereign-text-glow">
+                Sovereignty
+              </span>
+            </motion.h1>
+
+            {/* Sub-headline */}
+            <motion.p
+              className="text-lg md:text-xl text-gray-400 leading-relaxed"
+              style={{ fontFamily: 'Geist Sans, sans-serif' }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              Eliminate Revenue Leaks in Clinics, Real Estate, and D2C through Autonomous Engineering.
+            </motion.p>
+
+            {/* Body Text */}
+            <motion.p
+              className="text-base md:text-lg text-gray-500 leading-relaxed"
+              style={{ fontFamily: 'Geist Sans, sans-serif' }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+            >
+              We build digital team members that reason, act, and scale. Recover ₹30,000–₹1,00,000 in leaked monthly revenue with a 14-Day Rapid Deployment Pilot.
+            </motion.p>
+
+            {/* CTA Button */}
+            <motion.button
+              onClick={openModal}
+              className="relative px-8 py-4 bg-[#22C55E] text-black font-semibold text-lg rounded-2xl transition-all hover:-translate-y-1 w-full md:w-auto"
+              style={{
+                fontFamily: 'Geist Sans, sans-serif',
+                boxShadow: '0 0 20px rgba(34, 197, 94, 0.4)'
+              }}
+              whileHover={{
+                boxShadow: '0 0 30px rgba(34, 197, 94, 0.6)'
+              }}
+              whileTap={{ scale: 0.98 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              aria-label="Initiate Discovery Audit modal"
+            >
+              Initiate Discovery Audit
+            </motion.button>
           </motion.div>
-        )}
-      </AnimatePresence>
-      
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="max-w-7xl mx-auto px-6 text-center mb-16"
-      >
-        {/* Brushed Aluminum Headline */}
-        <h1 
-          className="text-5xl md:text-7xl font-black text-white mb-6"
-          style={{ 
-            fontFamily: 'Geist Sans, sans-serif', 
-            letterSpacing: '-0.04em',
-            background: 'linear-gradient(to bottom, #FFFFFF, #9CA3AF)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text'
-          }}
-        >
-          Your Revenue Leak is Running Right Now
-        </h1>
 
-        {/* Sub-header */}
-        <p className="text-xl md:text-2xl text-gray-300 mb-12" style={{ fontFamily: 'Geist Sans, sans-serif' }}>
-          Every hour without automation is revenue you'll never recover. Let's fix that in 14 days.
-        </p>
-
-        {/* CTA Button with Heartbeat Pulse */}
-        <motion.button
-          onClick={openModal}
-          className="relative px-12 py-6 bg-emerald-500 text-black font-mono font-medium text-lg rounded-full"
-          style={{ fontFamily: 'JetBrains Mono, monospace' }}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.98 }}
-          animate={{
-            boxShadow: [
-              '0 0 0px rgba(16, 185, 129, 0)',
-              '0 0 40px rgba(16, 185, 129, 0.6)',
-              '0 0 0px rgba(16, 185, 129, 0)'
-            ]
-          }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          Initialize System Audit →
-        </motion.button>
-      </motion.div>
-
-      {/* System Integrity Footer */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="max-w-5xl mx-auto px-6"
-      >
-        <div className="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16">
-          {/* Card 1 */}
-          <div className="text-center">
-            <div className="text-[10px] font-mono text-emerald-400/60 uppercase tracking-widest" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-              [ 14 DAY RAPID PILOT ]
-            </div>
-          </div>
-
-          {/* Card 2 */}
-          <div className="text-center">
-            <div className="text-[10px] font-mono text-emerald-400/60 uppercase tracking-widest" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-              [ 99.998% AGENT UPTIME ]
-            </div>
-          </div>
-
-          {/* Card 3 */}
-          <div className="text-center">
-            <div className="text-[10px] font-mono text-emerald-400/60 uppercase tracking-widest" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-              [ ZERO UPFRONT RISK ]
-            </div>
-          </div>
+          {/* Right Column - 3D Agentic RAG Cube */}
+          <motion.div
+            className="relative w-full h-[400px] lg:h-[500px] flex items-center justify-center"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >
+            {/* Enhanced Green Radial Gradient Behind Cube */}
+            <div
+              className="absolute w-[500px] h-[500px] rounded-full"
+              style={{
+                background: 'radial-gradient(circle, rgba(34, 197, 94, 0.2) 0%, transparent 70%)',
+                filter: 'blur(120px)',
+                pointerEvents: 'none'
+              }}
+            />
+            <SovereignCore />
+          </motion.div>
         </div>
-      </motion.div>
-    </section>
+      </section>
+    </>
   );
 };
 

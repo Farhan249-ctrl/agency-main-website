@@ -16,30 +16,60 @@ const PainSection = () => {
   }, []);
 
   return (
-    <section className="relative bg-[#050505] py-32" id="pain">
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        className="max-w-7xl mx-auto px-6 mb-16"
-      >
-        <h2 className="text-5xl md:text-7xl font-black text-white mb-4" style={{ fontFamily: 'Geist Sans, sans-serif', letterSpacing: '-0.05em' }}>
-          The Cost of Inaction
-        </h2>
-        <p className="text-[20px] font-medium text-slate-300 tracking-tight mt-6" style={{ fontFamily: 'Geist Sans, sans-serif' }}>
-          Money you'll never see again. Not guesswork. Engineering.
-        </p>
-      </motion.div>
+    <>
+      <style>{`
+        @media (max-width: 768px) {
+          .pain-section-heading {
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+          }
+          .pain-card-heading {
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+          }
+          .pain-grid-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            margin: 0 auto;
+          }
+          .pain-card {
+            min-height: auto;
+          }
+        }
+        @media (min-width: 1025px) {
+          .pain-grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+          }
+        }
+      `}</style>
+      <section className="relative bg-[#050505] py-20 md:py-32" id="pain">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="max-w-7xl mx-auto px-5 md:px-6 mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-4 pain-section-heading" style={{ fontFamily: 'Geist Sans, sans-serif', letterSpacing: '-0.05em' }}>
+            The Cost of Inaction
+          </h2>
+          <p className="text-lg md:text-[20px] font-medium text-slate-300 tracking-tight mt-6" style={{ fontFamily: 'Geist Sans, sans-serif', wordWrap: 'break-word', overflowWrap: 'break-word' }}>
+            Money you'll never see again. Not guesswork. Engineering.
+          </p>
+        </motion.div>
 
 
-      {/* 12-Column Bento Grid */}
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-12 gap-6">
+        {/* 12-Column Bento Grid */}
+        <div className="max-w-7xl mx-auto px-5 md:px-6">
+          <div className="grid grid-cols-12 gap-6 pain-grid-container">
           {/* Card 1: Clinics - Col Span 7 */}
           <motion.div
-            className="col-span-12 md:col-span-7 bg-[#0a0a0a]/50 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-8 relative overflow-hidden"
+            className="col-span-12 md:col-span-7 bg-[#0a0a0a]/50 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-8 relative overflow-hidden pain-card"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -65,7 +95,7 @@ const PainSection = () => {
               <div className="text-[11px] font-mono uppercase tracking-[0.3em] text-red-500/80 mb-3">
                 PATIENT EXPERIENCE DECAY
               </div>
-              <div className="text-6xl md:text-7xl font-black text-white mb-4" style={{ fontFamily: 'Geist Sans, sans-serif', letterSpacing: '-0.07em' }}>
+              <div className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-4 pain-card-heading" style={{ fontFamily: 'Geist Sans, sans-serif', letterSpacing: '-0.07em' }}>
                 ₹2.1M Lost to Voicemail
               </div>
               <p className="text-gray-300 leading-relaxed mb-8">
@@ -95,7 +125,7 @@ const PainSection = () => {
 
           {/* Card 2: Real Estate - Col Span 5 */}
           <motion.div
-            className="col-span-12 md:col-span-5 bg-[#0a0a0a]/50 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-8 relative overflow-hidden"
+            className="col-span-12 md:col-span-5 bg-[#0a0a0a]/50 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-8 relative overflow-hidden pain-card"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -121,7 +151,7 @@ const PainSection = () => {
               <div className="text-[11px] font-mono uppercase tracking-[0.3em] text-red-500/80 mb-3">
                 DATABASE STAGNATION
               </div>
-              <div className="text-5xl md:text-6xl font-black text-white mb-4" style={{ fontFamily: 'Geist Sans, sans-serif', letterSpacing: '-0.07em' }}>
+              <div className="text-3xl md:text-5xl lg:text-6xl font-black text-white mb-4 pain-card-heading" style={{ fontFamily: 'Geist Sans, sans-serif', letterSpacing: '-0.07em' }}>
                 68% Leads Ghosted
               </div>
               <p className="text-gray-300 leading-relaxed">
@@ -132,7 +162,7 @@ const PainSection = () => {
 
           {/* Card 3: D2C - Col Span 12 */}
           <motion.div
-            className="col-span-12 bg-[#0a0a0a]/50 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-8 relative overflow-hidden"
+            className="col-span-12 bg-[#0a0a0a]/50 backdrop-blur-xl border border-emerald-500/10 rounded-2xl p-8 relative overflow-hidden pain-card"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -158,7 +188,7 @@ const PainSection = () => {
               <div className="text-[11px] font-mono uppercase tracking-[0.3em] text-red-500/80 mb-3">
                 REVENUE ATTRITION
               </div>
-              <div className="text-4xl md:text-5xl font-black text-white mb-4" style={{ fontFamily: 'Geist Sans, sans-serif', letterSpacing: '-0.07em' }}>
+              <div className="text-2xl md:text-4xl lg:text-5xl font-black text-white mb-4 pain-card-heading" style={{ fontFamily: 'Geist Sans, sans-serif', letterSpacing: '-0.07em' }}>
                 Stop Burning Ad Spend
               </div>
               <p className="text-gray-300 leading-relaxed mb-8">
@@ -192,6 +222,7 @@ const PainSection = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 

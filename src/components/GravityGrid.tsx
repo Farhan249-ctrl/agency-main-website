@@ -31,7 +31,7 @@ const GravityGrid = () => {
 
   return (
     <div 
-      className="gravity-grid"
+      className="gravity-grid gravity-grid-container"
       style={{ transform: calculateTransform() }}
     />
   );

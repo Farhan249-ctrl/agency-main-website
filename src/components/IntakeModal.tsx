@@ -18,6 +18,7 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [error, setError] = useState<string | null>(null);
 
   // Scroll lock when modal is open
   useEffect(() => {
@@ -31,28 +32,78 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
     };
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError(null);
     
-    // Simulate upload progress
-    let progress = 0;
-    const interval = setInterval(() => {
-      progress += 10;
-      setUploadProgress(progress);
-      if (progress >= 100) {
-        clearInterval(interval);
-        setIsSuccess(true);
-        setIsSubmitting(false);
-        
-        // Reset after 3 seconds
-        setTimeout(() => {
-          setIsSuccess(false);
-          setUploadProgress(0);
-          onClose();
-        }, 3000);
+    try {
+      // Track form submission event
+      console.log('[TRACKING] Form submission started', {
+        company: formData.organizationName,
+        industry: formData.industryVertical,
+        volume: formData.estimatedMonthlyLeak,
+        timestamp: new Date().toISOString()
+      });
+
+      // Send data to local backend endpoint
+      const backendEndpoint = 'http://localhost:3001/api/audit-request';
+      
+      const response = await fetch(backendEndpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          company_name: formData.organizationName,
+          industry_vertical: formData.industryVertical,
+          monthly_volume: formData.estimatedMonthlyLeak,
+          primary_bottleneck: formData.primaryBottleneck,
+          communication_channel: formData.directCommChannel,
+          submitted_at: new Date().toISOString(),
+          source: 'strategy_audit_modal'
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to submit form');
       }
-    }, 100);
+
+      const data = await response.json();
+
+      if (!data.success) {
+        throw new Error(data.message || 'Submission failed');
+      }
+
+      // Track successful submission
+      console.log('[TRACKING] Form submitted successfully');
+
+      // Simulate progress for UX
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 20;
+        setUploadProgress(progress);
+        if (progress >= 100) {
+          clearInterval(interval);
+          setIsSuccess(true);
+          setIsSubmitting(false);
+          
+          // Show success message briefly, then redirect to Calendly
+          setTimeout(() => {
+            // Track Calendly redirect
+            console.log('[TRACKING] Redirecting to Calendly');
+            
+            // Redirect to Calendly (same tab, not new tab)
+            window.location.href = 'https://calendly.com/farhanshaik44000/30min';
+          }, 2000);
+        }
+      }, 100);
+
+    } catch (error) {
+      console.error('[TRACKING] Form submission failed', error);
+      setIsSubmitting(false);
+      setError('Technical hiccup. Please try again or contact us directly.');
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -100,10 +151,10 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
 
               {/* Header */}
               <div 
-                className="text-[10px] font-mono text-[#10B981] uppercase tracking-[0.3em] mb-4"
+                className="text-[10px] font-mono text-[#00FF96] uppercase tracking-[0.3em] mb-4"
                 style={{ fontFamily: 'JetBrains Mono, monospace' }}
               >
-                [ INITIATE MISSION BRIEF ]
+                [ STRATEGY AUDIT ]
               </div>
 
               {/* Title */}
@@ -111,21 +162,21 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                 className="text-[24px] font-bold text-white mb-6"
                 style={{ fontFamily: 'Geist Sans, sans-serif' }}
               >
-                Ready for Deployment?
+                Scale your operations with OriGen AI
               </div>
 
-              {!isSuccess ? (
-                <form onSubmit={handleSubmit} className="flex flex-col space-y-3 overflow-y-auto pr-2 flex-1" style={{
+              {!isSuccess && !error ? (
+                <form onSubmit={handleSubmit} className="flex flex-col overflow-y-auto pr-1 flex-1" style={{
                   scrollbarWidth: 'thin',
-                  scrollbarColor: '#10B981 #0a0a0a'
+                  scrollbarColor: '#00FF96 #0a0a0a'
                 }}>
-                  {/* Organization Name */}
-                  <div>
+                  {/* Company Name */}
+                  <div className="mb-5">
                     <label 
-                      className="text-[12px] text-white/60 mb-2 block"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                      className="text-[11px] text-white mb-2 block"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                     >
-                      Organization Name
+                      Company Name
                     </label>
                     <input
                       type="text"
@@ -133,27 +184,27 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                       value={formData.organizationName}
                       onChange={handleChange}
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 focus:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
-                      placeholder="Enter your organization name"
+                      className="w-full bg-[#121212] border border-[#333] rounded-lg px-5 py-4 text-white focus:outline-none focus:border-[#00FF96] focus:shadow-[0_0_15px_rgba(0,255,150,0.4)] transition-all"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
+                      placeholder="Enter your company name"
                     />
                   </div>
 
-                  {/* Industry Vertical */}
-                  <div>
+                  {/* Your Industry */}
+                  <div className="mb-5">
                     <label 
-                      className="text-[12px] text-white/60 mb-2 block"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                      className="text-[11px] text-white mb-2 block"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                     >
-                      Industry Vertical
+                      Your Industry
                     </label>
                     <select
                       name="industryVertical"
                       value={formData.industryVertical}
                       onChange={handleChange}
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 focus:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                      className="w-full bg-[#121212] border border-[#333] rounded-lg px-5 py-4 text-white focus:outline-none focus:border-[#00FF96] focus:shadow-[0_0_15px_rgba(0,255,150,0.4)] transition-all"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                     >
                       <option value="">Select industry</option>
                       <option value="Healthcare">Healthcare</option>
@@ -163,21 +214,21 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                     </select>
                   </div>
 
-                  {/* Estimated Monthly Leak */}
-                  <div>
+                  {/* Current Monthly Volume */}
+                  <div className="mb-5">
                     <label 
-                      className="text-[12px] text-white/60 mb-2 block"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                      className="text-[11px] text-white mb-2 block"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                     >
-                      Estimated Monthly Leak
+                      Current Monthly Volume (Leads/Calls)
                     </label>
                     <select
                       name="estimatedMonthlyLeak"
                       value={formData.estimatedMonthlyLeak}
                       onChange={handleChange}
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 focus:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                      className="w-full bg-[#121212] border border-[#333] rounded-lg px-5 py-4 text-white focus:outline-none focus:border-[#00FF96] focus:shadow-[0_0_15px_rgba(0,255,150,0.4)] transition-all"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                     >
                       <option value="">Select range</option>
                       <option value="<₹1L">Less than ₹1 Lakh</option>
@@ -186,13 +237,13 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                     </select>
                   </div>
 
-                  {/* Primary Bottleneck */}
-                  <div>
+                  {/* Biggest Challenge */}
+                  <div className="mb-5">
                     <label 
-                      className="text-[12px] text-white/60 mb-2 block"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                      className="text-[11px] text-white mb-2 block"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                     >
-                      Primary Bottleneck
+                      What is your biggest challenge right now?
                     </label>
                     <textarea
                       name="primaryBottleneck"
@@ -200,17 +251,17 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                       onChange={handleChange}
                       required
                       rows={3}
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 focus:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all resize-none"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
-                      placeholder="What process is currently failing?"
+                      className="w-full bg-[#121212] border border-[#333] rounded-lg px-5 py-4 text-white focus:outline-none focus:border-[#00FF96] focus:shadow-[0_0_15px_rgba(0,255,150,0.4)] transition-all resize-none"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
+                      placeholder="Describe your main challenge"
                     />
                   </div>
 
                   {/* Direct Comm Channel */}
-                  <div>
+                  <div className="mb-5">
                     <label 
-                      className="text-[12px] text-white/60 mb-2 block"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                      className="text-[11px] text-white mb-2 block"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                     >
                       Direct Communication Channel
                     </label>
@@ -220,8 +271,8 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                       value={formData.directCommChannel}
                       onChange={handleChange}
                       required
-                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 focus:shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all"
-                      style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                      className="w-full bg-[#121212] border border-[#333] rounded-lg px-5 py-4 text-white focus:outline-none focus:border-[#00FF96] focus:shadow-[0_0_15px_rgba(0,255,150,0.4)] transition-all"
+                      style={{ fontFamily: 'Inter, sans-serif' }}
                       placeholder="WhatsApp number or Email address"
                     />
                   </div>
@@ -229,24 +280,26 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                   {/* Execute Button */}
                   <div className="sticky bottom-0 bg-black/95 pt-4 mt-4">
                     {!isSubmitting ? (
-                      <button
+                      <motion.button
                         type="submit"
-                        className="w-full bg-emerald-500 text-black font-bold py-4 rounded-lg hover:bg-emerald-400 transition-all"
-                        style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                        className="w-full bg-[#00FF96] text-black font-bold py-4 rounded-lg hover:bg-[#00CC7A] transition-all"
+                        style={{ fontFamily: 'Inter, sans-serif' }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
                       >
-                        EXECUTE DEPLOYMENT REQUEST
-                      </button>
+                        Book My Free Audit →
+                      </motion.button>
                     ) : (
-                      <div className="w-full bg-black/60 border border-emerald-500/30 rounded-lg py-4">
+                      <div className="w-full bg-black/60 border border-[#00FF96]/30 rounded-lg py-4">
                         <div className="flex items-center justify-between px-4">
                           <span 
-                            className="text-[10px] font-mono text-emerald-400"
+                            className="text-[10px] font-mono text-[#00FF96]"
                             style={{ fontFamily: 'JetBrains Mono, monospace' }}
                           >
-                            UPLOADING BRIEF...
+                            Processing...
                           </span>
                           <span 
-                            className="text-[10px] font-mono text-emerald-400"
+                            className="text-[10px] font-mono text-[#00FF96]"
                             style={{ fontFamily: 'JetBrains Mono, monospace' }}
                           >
                             {uploadProgress}%
@@ -254,7 +307,7 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                         </div>
                         <div className="w-full bg-black/60 h-1 mt-2 rounded-full overflow-hidden">
                           <motion.div
-                            className="h-full bg-emerald-500"
+                            className="h-full bg-[#00FF96]"
                             initial={{ width: '0%' }}
                             animate={{ width: `${uploadProgress}%` }}
                             transition={{ duration: 0.1 }}
@@ -264,6 +317,36 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                     )}
                   </div>
                 </form>
+              ) : error ? (
+                /* Error Message */
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="text-center py-8"
+                >
+                  <div 
+                    className="text-[20px] font-bold text-red-400 mb-4"
+                    style={{ fontFamily: 'Geist Sans, sans-serif' }}
+                  >
+                    ⚠️ Error
+                  </div>
+                  <div 
+                    className="text-[14px] text-white/80 mb-6"
+                    style={{ fontFamily: 'Inter, sans-serif' }}
+                  >
+                    {error}
+                  </div>
+                  <button
+                    onClick={() => {
+                      setError(null);
+                      setIsSubmitting(false);
+                    }}
+                    className="bg-[#00FF96] text-black font-bold py-3 px-6 rounded-lg hover:bg-[#00CC7A] transition-all"
+                    style={{ fontFamily: 'Inter, sans-serif' }}
+                  >
+                    Try Again
+                  </button>
+                </motion.div>
               ) : (
                 /* Success Message */
                 <motion.div
@@ -272,16 +355,22 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
                   className="text-center py-8"
                 >
                   <div 
-                    className="text-[20px] font-bold text-emerald-400 mb-4"
+                    className="text-[20px] font-bold text-[#00FF96] mb-4"
                     style={{ fontFamily: 'Geist Sans, sans-serif' }}
                   >
                     ✓ BRIEF RECEIVED
                   </div>
                   <div 
-                    className="text-[14px] text-white/80"
+                    className="text-[14px] text-white/80 mb-2"
                     style={{ fontFamily: 'Geist Sans, sans-serif' }}
                   >
-                    An architect will contact you within 24 hours.
+                    Redirecting to Calendly...
+                  </div>
+                  <div 
+                    className="text-[12px] text-gray-500"
+                    style={{ fontFamily: 'Inter, sans-serif' }}
+                  >
+                    Please complete your booking in the new tab
                   </div>
                 </motion.div>
               )}
