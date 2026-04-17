@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useModal } from '../App';
 
 const Navbar = () => {
@@ -250,14 +251,23 @@ const Navbar = () => {
             </a>
           </div>
 
-          {/* Right: CTA Button */}
-          <button
-            onClick={openModal}
-            className="navbar-button"
-            aria-label="Initiate Discovery Audit modal"
-          >
-            Initiate Discovery Audit
-          </button>
+          {/* Right: CTA Buttons */}
+          <div className="flex gap-3">
+            <Link
+              to="/book"
+              className="navbar-button"
+              aria-label="Book Strategy Call"
+            >
+              Book Strategy Call
+            </Link>
+            <button
+              onClick={openModal}
+              className="navbar-button"
+              aria-label="Initiate Discovery Audit modal"
+            >
+              Initiate Discovery Audit
+            </button>
+          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -291,6 +301,9 @@ const Navbar = () => {
         <a href="#manifesto" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)} aria-label="Navigate to Manifesto section">
           Manifesto
         </a>
+        <Link to="/book" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)} aria-label="Book Strategy Call">
+          Book Strategy Call
+        </Link>
       </div>
     </>
   );

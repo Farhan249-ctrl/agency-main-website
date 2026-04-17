@@ -29,7 +29,7 @@ This is a Node.js/Express backend for handling lead capture and email notificati
    npm start
    ```
 
-   The server will run on `http://localhost:3001`
+   The server will run on the port specified by the PORT environment variable (default: 3001)
 
 ## API Endpoints
 
@@ -82,9 +82,10 @@ The backend sends a professionally formatted HTML email to the configured notifi
 
 ## Frontend Integration
 
-The frontend IntakeModal is configured to send data to:
+The frontend IntakeModal is configured to send data to the API endpoint specified by the VITE_API_URL environment variable (default: http://localhost:3001):
 ```
-http://localhost:3001/api/audit-request
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const backendEndpoint = `${BASE_URL}/api/audit-request`;
 ```
 
 After a successful submission, the modal shows a success message and redirects the user to Calendly for booking.

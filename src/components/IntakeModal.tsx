@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
@@ -8,6 +9,7 @@ interface IntakeModalProps {
 }
 
 const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     organizationName: '',
     industryVertical: '',
@@ -46,8 +48,12 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
         timestamp: new Date().toISOString()
       });
 
-      // Send data to local backend endpoint
-      const backendEndpoint = 'http://localhost:3001/api/audit-request';
+      // Send data to backend endpoint
+      const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+      const backendEndpoint = `${BASE_URL}/api/audit-request`;
+      
+      console.log('[DEBUG] Using API endpoint:', backendEndpoint);
+      console.log('[DEBUG] VITE_API_URL:', import.meta.env.VITE_API_URL);
       
       const response = await fetch(backendEndpoint, {
         method: 'POST',
@@ -88,13 +94,13 @@ const IntakeModal = ({ isOpen, onClose }: IntakeModalProps) => {
           setIsSuccess(true);
           setIsSubmitting(false);
           
-          // Show success message briefly, then redirect to Calendly
+          // Show success message briefly, then redirect to booking page
           setTimeout(() => {
             // Track Calendly redirect
-            console.log('[TRACKING] Redirecting to Calendly');
+            console.log('[TRACKING] Redirecting to booking page');
             
-            // Redirect to Calendly (same tab, not new tab)
-            window.location.href = 'https://calendly.com/farhanshaik44000/30min';
+            // Navigate to booking page
+            navigate('/book');
           }, 2000);
         }
       }, 100);
