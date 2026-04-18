@@ -2,10 +2,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { industries } from '../../data/industries';
 import IndustryBlock from './IndustryBlock';
-import { useModal } from '../../App';
 
 const IndustriesSection = () => {
-  const { openModal } = useModal();
   return (
     <section id="sectors" className="relative bg-black py-32 lg:py-48 overflow-hidden">
       {/* Background Layer - Emerald Atmospheric Fog */}
@@ -89,8 +87,8 @@ const IndustriesSection = () => {
             Don't see your industry? We build custom AI systems for any business.
           </p>
           <motion.button
-            onClick={openModal}
-            className="inline-flex items-center border border-[#10B981] text-[#10B981] bg-transparent font-medium px-8 py-3 rounded-full transition-all duration-300"
+            onClick={() => window.open('https://calendly.com/farhanshaik44000/30min', '_blank')}
+            className="inline-flex items-center border border-[#10B981] text-[#10B981] bg-transparent font-medium px-8 py-3 rounded-full transition-all duration-300 hover:scale-105"
             whileHover={{
               backgroundColor: '#10B981',
               color: '#000000',

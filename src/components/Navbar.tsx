@@ -1,9 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { useModal } from '../App';
 
 const Navbar = () => {
-  const { openModal } = useModal();
   const [activeLink, setActiveLink] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -251,23 +248,14 @@ const Navbar = () => {
             </a>
           </div>
 
-          {/* Right: CTA Buttons */}
-          <div className="flex gap-3">
-            <Link
-              to="/book"
-              className="navbar-button"
-              aria-label="Book Strategy Call"
-            >
-              Book Strategy Call
-            </Link>
-            <button
-              onClick={openModal}
-              className="navbar-button"
-              aria-label="Initiate Discovery Audit modal"
-            >
-              Initiate Discovery Audit
-            </button>
-          </div>
+          {/* Right: CTA Button */}
+          <button
+            onClick={() => window.open('https://calendly.com/farhanshaik44000/30min', '_blank')}
+            className="navbar-button hover:scale-105 transition-all"
+            aria-label="Initiate Discovery Audit"
+          >
+            Initiate Discovery Audit
+          </button>
 
           {/* Mobile Menu Button */}
           <button
@@ -301,9 +289,6 @@ const Navbar = () => {
         <a href="#manifesto" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)} aria-label="Navigate to Manifesto section">
           Manifesto
         </a>
-        <Link to="/book" className="mobile-menu-link" onClick={() => setMobileMenuOpen(false)} aria-label="Book Strategy Call">
-          Book Strategy Call
-        </Link>
       </div>
     </>
   );

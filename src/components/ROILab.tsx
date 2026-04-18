@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useModal } from '../App';
 
 // Industrial Slider Styling
 const industrialSliderStyles = `
@@ -64,7 +63,6 @@ const industrialSliderStyles = `
 `;
 
 const ROILab = () => {
-  const { openModal } = useModal();
   const [avgDailyLeads, setAvgDailyLeads] = useState(50);
   const [leadValue, setLeadValue] = useState(50000);
   const [currentLossRate, setCurrentLossRate] = useState(30);
@@ -322,8 +320,8 @@ const ROILab = () => {
 
             {/* INITIATE FULL SYSTEM AUDIT Button */}
             <button
-              onClick={openModal}
-              className="inline-flex items-center gap-2 bg-emerald-500 text-black px-8 py-4 rounded-full text-sm font-bold font-mono mt-8 hover:bg-emerald-400 transition-all"
+              onClick={() => window.open('https://calendly.com/farhanshaik44000/30min', '_blank')}
+              className="inline-flex items-center gap-2 bg-emerald-500 text-black px-8 py-4 rounded-full text-sm font-bold font-mono mt-8 hover:bg-emerald-400 transition-all hover:scale-105"
               style={{ fontFamily: 'JetBrains Mono, monospace' }}
               aria-label="Initiate Full System Audit modal"
             >

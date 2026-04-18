@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
-import { useModal } from '../App';
 
 const peakEfficiencyMetrics = [
   'EFFICIENCY: 97.3% // DECISION VELOCITY: 0.8s // ERROR RATE: 0.02%'
 ];
 
 export const UnifiedNavigationHub = () => {
-  const { openModal } = useModal();
   const [currentMetric, setCurrentMetric] = useState(0);
 
   useEffect(() => {
@@ -40,8 +38,8 @@ export const UnifiedNavigationHub = () => {
 
         {/* CTA */}
         <button
-          onClick={openModal}
-          className="hidden md:inline-flex items-center gap-2 bg-sovereign-green text-primary-foreground px-5 py-2.5 rounded-full text-sm font-body font-medium hover:-translate-y-px active:translate-y-0 transition-transform"
+          onClick={() => window.open('https://calendly.com/farhanshaik44000/30min', '_blank')}
+          className="hidden md:inline-flex items-center gap-2 bg-sovereign-green text-primary-foreground px-5 py-2.5 rounded-full text-sm font-body font-medium hover:-translate-y-px active:translate-y-0 transition-transform hover:scale-105"
         >
           Book Discovery Audit
         </button>

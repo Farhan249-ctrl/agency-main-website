@@ -1,10 +1,8 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import SovereignCore from './SovereignCore';
-import { useModal } from '../App';
 
 const DiscoveryIngressSection = () => {
-  const { openModal } = useModal();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -129,8 +127,8 @@ const DiscoveryIngressSection = () => {
 
             {/* CTA Button */}
             <motion.button
-              onClick={openModal}
-              className="relative px-8 py-4 bg-[#22C55E] text-black font-semibold text-lg rounded-2xl transition-all hover:-translate-y-1 w-full md:w-auto"
+              onClick={() => window.open('https://calendly.com/farhanshaik44000/30min', '_blank')}
+              className="relative px-8 py-4 bg-[#22C55E] text-black font-semibold text-lg rounded-2xl transition-all hover:-translate-y-1 hover:scale-105 w-full md:w-auto"
               style={{
                 fontFamily: 'Geist Sans, sans-serif',
                 boxShadow: '0 0 20px rgba(34, 197, 94, 0.4)'
@@ -142,7 +140,7 @@ const DiscoveryIngressSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
-              aria-label="Initiate Discovery Audit modal"
+              aria-label="Initiate Discovery Audit"
             >
               Initiate Discovery Audit
             </motion.button>

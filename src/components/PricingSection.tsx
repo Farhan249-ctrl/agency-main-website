@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { useModal } from '../App';
 
 const plans = [
   {
@@ -35,7 +34,6 @@ const plans = [
 ];
 
 const PricingSection = () => {
-  const { openModal } = useModal();
 
   return (
     <section className="section-padding" id="pricing">
@@ -77,8 +75,8 @@ const PricingSection = () => {
             ))}
           </ul>
           <button
-            onClick={openModal}
-            className={`block text-center py-3 rounded-full text-sm font-medium transition-transform hover:-translate-y-px active:translate-y-0 mt-auto ${
+            onClick={() => window.open('https://calendly.com/farhanshaik44000/30min', '_blank')}
+            className={`block text-center py-3 rounded-full text-sm font-medium transition-transform hover:-translate-y-px active:translate-y-0 mt-auto hover:scale-105 ${
               p.featured
                 ? "bg-electric-cyan text-primary-foreground green-luminescence"
                 : "border border-electric-cyan/50 text-electric-cyan hover:bg-electric-cyan/10"

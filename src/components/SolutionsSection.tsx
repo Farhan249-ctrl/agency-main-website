@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { useModal } from '../App';
 
 const niches = [
   {
@@ -58,7 +57,6 @@ const niches = [
 ];
 
 const SolutionsSection = () => {
-  const { openModal } = useModal();
   const [active, setActive] = useState(0);
   const niche = niches[active];
 
@@ -104,8 +102,8 @@ const SolutionsSection = () => {
               ))}
             </ul>
             <button
-              onClick={openModal}
-              className="inline-flex items-center gap-2 bg-electric-cyan text-primary-foreground px-6 py-3 rounded-full text-sm font-body font-medium mt-10 hover:-translate-y-px active:translate-y-0 transition-transform cyan-glow-effect"
+              onClick={() => window.open('https://calendly.com/farhanshaik44000/30min', '_blank')}
+              className="inline-flex items-center gap-2 bg-electric-cyan text-primary-foreground px-6 py-3 rounded-full text-sm font-body font-medium mt-10 hover:-translate-y-px active:translate-y-0 transition-transform cyan-glow-effect hover:scale-105"
             >
               Deploy {niche.label} →
             </button>
